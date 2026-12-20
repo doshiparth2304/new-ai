@@ -1,0 +1,29 @@
+services:
+  geotiff-studio:
+    image: geotiff-studio:1.0
+    platform: ${DOCKER_PLATFORM:-linux/amd64}
+    container_name: geotiff-studio
+    restart: unless-stopped
+    ports:
+      - "${GEOTIFF_HOST_PORT:-8000}:8000"
+    environment:
+      # These defaults intentionally match config/project.json exactly.
+      OLLAMA_URL: ${OLLAMA_URL:-http://10.61.247.142:11435}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3-vl:32b-instruct}
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-5m}
+      GEOTIFF_STORAGE_DIR: /app/storage
+      GEOTIFF_INTERNAL_API_PORT: "8001"
+    volumes:
+      - ./storage:/app/storage
+    init: true
+    stop_grace_period: 40s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).read()"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s

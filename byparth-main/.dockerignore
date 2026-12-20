@@ -1,0 +1,15 @@
+.git
+.git/**
+**/node_modules
+**/dist
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/.env
+storage/**
+!storage/.gitkeep
+*.tar
+*.tif
+*.tiff
+*.jp2
+*.img

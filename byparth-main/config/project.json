@@ -1,0 +1,51 @@
+{
+  "app": {
+    "name": "GeoTIFF Studio"
+  },
+  "backend": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "cors_origin_regex": "https://.*\\.app\\.github\\.dev|http://localhost:\\d+|http://127\\.0\\.0\\.1:\\d+"
+  },
+  "frontend": {
+    "host": "0.0.0.0",
+    "port": 5173,
+    "preview_port": 4173,
+    "local_api_host": "127.0.0.1"
+  },
+  "storage": {
+    "directory": "storage",
+    "max_files": 15,
+    "max_total_gb": 30
+  },
+  "raster": {
+    "tile_size": 512,
+    "thumbnail_max_size": 180,
+    "jpeg_quality": 82,
+    "stretch_cache_items": 30,
+    "read_concurrency": 4,
+    "gdal_threads": 2,
+    "gdal_cache_mb": 512,
+    "preview_mode": "adaptive",
+    "preview_memory_fraction": 0.02,
+    "preview_memory_budget_mb": 512,
+    "preview_bytes_per_pixel": 64,
+    "preview_min_pixels": 65536,
+    "preview_max_pixels": 8000000,
+    "processing_window_size": 1024,
+    "statistics_sample_size": 100000,
+    "histogram_bins": 32
+  },
+  "upload": {
+    "chunk_size_bytes": 2097152,
+    "chunk_concurrency": 4,
+    "max_attempts": 5,
+    "retry_delay_ms": 500
+  },
+  "geoai": {
+    "ollama_url": "http://10.61.247.142:11435",
+    "chat_model": "qwen3-vl:32b-instruct",
+    "keep_alive": "5m",
+    "max_history_items": 20
+  }
+}
